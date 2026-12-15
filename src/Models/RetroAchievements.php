@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Models;
 
+use Illuminate\Http\Client\{
+    ConnectionException,
+    RequestException,
+};
 use Illuminate\Support\Facades\{
     Config,
     Http,
@@ -22,6 +26,7 @@ use RetroAchievements\Concerns\{
 };
 use RetroAchievements\Data\AuthData;
 use RetroAchievements\Data;
+use Throwable;
 
 final class RetroAchievements
 {
@@ -49,7 +54,22 @@ final class RetroAchievements
                 'RetroAchievements API Client',
             )
             ->acceptJson()
-            ->contentType('application/json');
+            ->contentType('application/json')
+            ->timeout(Config::integer('retro-achievements.http.timeout', 10));
+
+        $retries = Config::integer('retro-achievements.http.retries', 0);
+
+        if ($retries > 0) {
+            // throw: false keeps 401/404 flowing to handleRequestError().
+            $this->client->retry(
+                $retries + 1,
+                Config::integer('retro-achievements.http.retry_sleep_ms', 100),
+                static fn(Throwable $exception): bool => $exception instanceof ConnectionException
+                    || ($exception instanceof RequestException
+                        && $exception->response->serverError()),
+                throw: false,
+            );
+        }
     }
 
     /**

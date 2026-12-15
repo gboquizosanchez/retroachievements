@@ -40,6 +40,42 @@ return [
         */
         'username' => env('RA_USERNAME', ''),
     ],
+
+    'http' => [
+        /*
+        |--------------------------------------------------------------------------
+        | HTTP Timeout
+        |--------------------------------------------------------------------------
+        |
+        | Maximum number of seconds to wait for a response from the API.
+        | Laravel's own default is 30 seconds; this package uses 10.
+        |
+        */
+        'timeout' => (int) env('RA_HTTP_TIMEOUT', 10),
+
+        /*
+        |--------------------------------------------------------------------------
+        | HTTP Retries
+        |--------------------------------------------------------------------------
+        |
+        | How many extra attempts are made after a connection failure or a
+        | 5xx answer. 0 (default) disables retries. Answers such as 401 or 404
+        | are never retried.
+        |
+        */
+        'retries' => (int) env('RA_HTTP_RETRIES', 0),
+
+        /*
+        |--------------------------------------------------------------------------
+        | HTTP Retry Sleep
+        |--------------------------------------------------------------------------
+        |
+        | Milliseconds to wait between retries.
+        |
+        */
+        'retry_sleep_ms' => (int) env('RA_HTTP_RETRY_SLEEP_MS', 100),
+    ],
+
     'mapping' => [
         /*
         |--------------------------------------------------------------------------
