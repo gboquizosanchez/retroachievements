@@ -9,7 +9,7 @@
 [![Latest Stable Version](https://img.shields.io/packagist/v/gboquizosanchez/retroachievements.svg)](https://packagist.org/packages/gboquizosanchez/retroachievements)
 [![Total Downloads](https://img.shields.io/packagist/dt/gboquizosanchez/retroachievements.svg)](https://packagist.org/packages/gboquizosanchez/retroachievements)
 [![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4?logo=php&logoColor=white)](https://packagist.org/packages/gboquizosanchez/retroachievements)
-[![Laravel](https://img.shields.io/badge/Laravel-11%20%7C%2012-FF2D20?logo=laravel&logoColor=white)](https://packagist.org/packages/gboquizosanchez/retroachievements)
+[![Laravel](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20?logo=laravel&logoColor=white)](https://packagist.org/packages/gboquizosanchez/retroachievements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE.md)
 
 ---
@@ -41,6 +41,8 @@ RA_USERNAME=your_username
 RA_WEB_API_KEY=your_api_key
 ```
 
+`RA_WEB_API_KEY` is always required. `RA_USERNAME` is only sent as the `z` query parameter and not every endpoint needs it: for example `API_GetGame.php` (`getGame()`) works with just the key and an empty username. Set it if you call user-related endpoints or are unsure.
+
 Optionally, publish the configuration file:
 
 ```bash
@@ -56,7 +58,7 @@ php artisan vendor:publish --provider="RetroAchievements\RetroAchievementsServic
 The facade reads credentials directly from your `.env`:
 
 ```php
-use Retroachievements\RetroClient;
+use RetroAchievements\RetroClient;
 
 RetroClient::getGame(gameId: 1);
 ```
@@ -66,7 +68,7 @@ RetroClient::getGame(gameId: 1);
 Useful when working with multiple accounts or custom credentials:
 
 ```php
-use Retroachievements\Data\AuthData;
+use RetroAchievements\Data\AuthData;
 use RetroAchievements\Models\RetroAchievements;
 
 $auth = new AuthData(
@@ -86,6 +88,26 @@ $auth = new AuthData(...config('retro-achievements.credentials'));
 
 ---
 
+## ⚙️ HTTP options
+
+Requests use these settings (all in `config/retro-achievements.php`, under `http`):
+
+| Key | Env | Default | Meaning |
+| --- | --- | --- | --- |
+| `timeout` | `RA_HTTP_TIMEOUT` | `10` | Seconds to wait for the API. Laravel's own default is 30, so this is stricter than before. |
+| `retries` | `RA_HTTP_RETRIES` | `0` | Extra attempts after a connection failure or a 5xx answer. `0` means no retries (same as before). 401/404 are never retried. |
+| `retry_sleep_ms` | `RA_HTTP_RETRY_SLEEP_MS` | `100` | Milliseconds between attempts. |
+
+---
+
+## 🧯 Errors
+
+- Unknown game: `getGame()` throws `NotFoundException` when the API answers with an empty list (RetroAchievements replies HTTP 200 and `[]` for an id that does not exist). Other endpoints are unchanged.
+- API unreachable or timed out: `ConnectionFailedException`. Its message is generic on purpose, because the original one contains the request URL, and the URL contains your API key.
+- A 200 answer that is not valid JSON: `GenericException('Invalid JSON response')`.
+
+---
+
 ## 🗺️ Response mapping
 
 By default, the package maps responses to typed DTOs. You can switch to raw responses via `.env`:
@@ -93,11 +115,11 @@ By default, the package maps responses to typed DTOs. You can switch to raw resp
 ```env
 # Default — typed DTOs via spatie/laravel-data
 RA_DTO_MAPPING=true
-RA_RAW_MAPPING=false
+RA_RAW_PROPERTIES=false
 
 # Raw responses — disable DTO mapping first
 RA_DTO_MAPPING=false
-RA_RAW_MAPPING=true
+RA_RAW_PROPERTIES=true
 ```
 
 > `RAW` mapping only works when `RA_DTO_MAPPING` is set to `false`.
