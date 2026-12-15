@@ -106,6 +106,29 @@ Requests use these settings (all in `config/retro-achievements.php`, under `http
 - API unreachable or timed out: `ConnectionFailedException`. Its message is generic on purpose, because the original one contains the request URL, and the URL contains your API key.
 - A 200 answer that is not valid JSON: `GenericException('Invalid JSON response')`.
 
+### Exception types
+
+`RetroAchievements\Exceptions\RetroAchievementsException` is an **interface**, not a base class: it does not extend `Throwable`, so you can catch it but you cannot `extends` it or rely on `getMessage()` through that type. Every exception thrown by the package implements it, and each one extends PHP's `Exception`:
+
+| Exception | When |
+| --- | --- |
+| `ConnectionFailedException` | The API could not be reached (network error, timeout). |
+| `NotFoundException` | HTTP 404, or `getGame()` with an unknown id. |
+| `UnauthorizedException` | HTTP 401 (bad username or API key). |
+| `GenericException` | Any other error status, or a body that is not valid JSON. |
+
+```php
+use RetroAchievements\Exceptions\RetroAchievementsException;
+
+try {
+    RetroClient::getGame(gameId: 1);
+} catch (RetroAchievementsException $e) {
+    // $e is one of the four exceptions above; at runtime it is also an Exception.
+}
+```
+
+PHP's own `InvalidArgumentException` is still thrown for invalid arguments (`getGameRankAndScore()` `$type`, `getClaims()` `$claimKind`).
+
 ---
 
 ## 🗺️ Response mapping
