@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace RetroAchievements\Concerns;
 
 use RetroAchievements\Data;
-use RetroAchievements\Data\Ticket\{
-    AchievementTicketData,
-    GameTicketData,
-    MostTicketedData,
-    RecentTicketData,
-    Ticket,
-    UserTicketData,
-};
+use RetroAchievements\Data\Ticket\AchievementTicketData;
+use RetroAchievements\Data\Ticket\GameTicketData;
+use RetroAchievements\Data\Ticket\MostTicketedData;
+use RetroAchievements\Data\Ticket\RecentTicketData;
+use RetroAchievements\Data\Ticket\Ticket;
+use RetroAchievements\Data\Ticket\UserTicketData;
 use RetroAchievements\Enums\AchievementDistributionFlags;
 
 trait HasTicket

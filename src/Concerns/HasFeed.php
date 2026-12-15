@@ -5,11 +5,9 @@ declare(strict_types=1);
 namespace RetroAchievements\Concerns;
 
 use InvalidArgumentException;
-use RetroAchievements\Data\Feed\{
-    ClaimData,
-    RecentTicketData,
-    TopTenUserData,
-};
+use RetroAchievements\Data\Feed\ClaimData;
+use RetroAchievements\Data\Feed\RecentTicketData;
+use RetroAchievements\Data\Feed\TopTenUserData;
 
 trait HasFeed
 {

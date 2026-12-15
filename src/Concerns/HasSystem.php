@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Concerns;
 
-use RetroAchievements\Data\System\{
-    GameData,
-    SystemData,
-};
+use RetroAchievements\Data\System\GameData;
+use RetroAchievements\Data\System\SystemData;
 
 trait HasSystem
 {

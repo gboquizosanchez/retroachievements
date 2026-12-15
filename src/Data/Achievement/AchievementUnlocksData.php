@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace RetroAchievements\Data\Achievement;
 
 use RetroAchievements\Data;
-use Spatie\LaravelData\Attributes\{
-    DataCollectionOf,
-    MapName,
-};
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
 
 #[MapName(StudlyCaseMapper::class)]

@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Concerns;
 
-use RetroAchievements\Data\Leaderboard\{
-    LeaderboardEntriesData,
-    LeaderboardsData,
-};
+use RetroAchievements\Data\Leaderboard\LeaderboardEntriesData;
+use RetroAchievements\Data\Leaderboard\LeaderboardsData;
 
 trait HasLeaderboard
 {

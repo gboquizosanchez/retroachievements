@@ -5,26 +5,24 @@ declare(strict_types=1);
 namespace RetroAchievements\Concerns;
 
 use DateTime;
-use RetroAchievements\Data\User\{
-    DateUserAchievementsData,
-    GameInfoAndUserProgressData,
-    UserAwardsData,
-    UserClaimsData,
-    UserCompletedGamesData,
-    UserCompletionProgressData,
-    UserGameLeaderboardsData,
-    UserGameRankAndScoreData,
-    UserPointsData,
-    UserProfileData,
-    UserProgressData,
-    UserRecentAchievementsData,
-    UserRecentlyPlayedGamesData,
-    UserSetRequestsData,
-    UserSummaryData,
-    UserWantToPlayListData,
-    UsersFollowingMeData,
-    UsersIFollowData,
-};
+use RetroAchievements\Data\User\DateUserAchievementsData;
+use RetroAchievements\Data\User\GameInfoAndUserProgressData;
+use RetroAchievements\Data\User\UserAwardsData;
+use RetroAchievements\Data\User\UserClaimsData;
+use RetroAchievements\Data\User\UserCompletedGamesData;
+use RetroAchievements\Data\User\UserCompletionProgressData;
+use RetroAchievements\Data\User\UserGameLeaderboardsData;
+use RetroAchievements\Data\User\UserGameRankAndScoreData;
+use RetroAchievements\Data\User\UserPointsData;
+use RetroAchievements\Data\User\UserProfileData;
+use RetroAchievements\Data\User\UserProgressData;
+use RetroAchievements\Data\User\UserRecentAchievementsData;
+use RetroAchievements\Data\User\UserRecentlyPlayedGamesData;
+use RetroAchievements\Data\User\UserSetRequestsData;
+use RetroAchievements\Data\User\UserSummaryData;
+use RetroAchievements\Data\User\UserWantToPlayListData;
+use RetroAchievements\Data\User\UsersFollowingMeData;
+use RetroAchievements\Data\User\UsersIFollowData;
 
 trait HasUser
 {

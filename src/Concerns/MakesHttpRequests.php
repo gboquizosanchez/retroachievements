@@ -4,17 +4,13 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Concerns;
 
-use Illuminate\Http\Client\{
-    ConnectionException,
-    PendingRequest,
-    Response,
-};
-use RetroAchievements\Exceptions\{
-    ConnectionFailedException,
-    GenericException,
-    NotFoundException,
-    UnauthorizedException,
-};
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Response;
+use RetroAchievements\Exceptions\ConnectionFailedException;
+use RetroAchievements\Exceptions\GenericException;
+use RetroAchievements\Exceptions\NotFoundException;
+use RetroAchievements\Exceptions\UnauthorizedException;
 
 trait MakesHttpRequests
 {

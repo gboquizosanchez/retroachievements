@@ -7,10 +7,8 @@ namespace RetroAchievements\Data\Feed;
 use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use RetroAchievements\Enums\ClaimType;
-use RetroAchievements\Enums\Feed\{
-    ClaimStatus,
-    SetType,
-};
+use RetroAchievements\Enums\Feed\ClaimStatus;
+use RetroAchievements\Enums\Feed\SetType;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
 

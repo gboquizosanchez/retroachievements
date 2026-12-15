@@ -4,33 +4,25 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Models;
 
-use Illuminate\Http\Client\{
-    ConnectionException,
-    RequestException,
-};
-use Illuminate\Support\Facades\{
-    Config,
-    Http,
-};
-use RetroAchievements\Concerns\{
-    HasAchievement,
-    HasComment,
-    HasEvent,
-    HasFeed,
-    HasGame,
-    HasLeaderboard,
-    HasSystem,
-    HasTicket,
-    HasUser,
-    MakesHttpRequests,
-};
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Http;
+use RetroAchievements\Concerns\HasAchievement;
+use RetroAchievements\Concerns\HasComment;
+use RetroAchievements\Concerns\HasEvent;
+use RetroAchievements\Concerns\HasFeed;
+use RetroAchievements\Concerns\HasGame;
+use RetroAchievements\Concerns\HasLeaderboard;
+use RetroAchievements\Concerns\HasSystem;
+use RetroAchievements\Concerns\HasTicket;
+use RetroAchievements\Concerns\HasUser;
+use RetroAchievements\Concerns\MakesHttpRequests;
 use RetroAchievements\Data\AuthData;
-use RetroAchievements\Exceptions\{
-    ConnectionFailedException,
-    GenericException,
-    NotFoundException,
-    UnauthorizedException,
-};
+use RetroAchievements\Exceptions\ConnectionFailedException;
+use RetroAchievements\Exceptions\GenericException;
+use RetroAchievements\Exceptions\NotFoundException;
+use RetroAchievements\Exceptions\UnauthorizedException;
 use RetroAchievements\Data;
 use Throwable;
 

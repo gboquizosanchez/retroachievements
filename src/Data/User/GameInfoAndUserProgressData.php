@@ -7,10 +7,8 @@ namespace RetroAchievements\Data\User;
 use Spatie\LaravelData\Optional;
 use RetroAchievements\Data\Game\GameExtendedData;
 use RetroAchievements\Enums\AwardKind;
-use Spatie\LaravelData\Attributes\{
-    DataCollectionOf,
-    MapName,
-};
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
 
 #[MapName(StudlyCaseMapper::class)]

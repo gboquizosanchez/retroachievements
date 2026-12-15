@@ -5,14 +5,12 @@ declare(strict_types=1);
 namespace RetroAchievements\Concerns;
 
 use InvalidArgumentException;
-use RetroAchievements\Data\Game\{
-    AchievementCountData,
-    GameData,
-    GameExtendedData,
-    GameHashesData,
-    GameProgressionData,
-    RankAndScoreData,
-};
+use RetroAchievements\Data\Game\AchievementCountData;
+use RetroAchievements\Data\Game\GameData;
+use RetroAchievements\Data\Game\GameExtendedData;
+use RetroAchievements\Data\Game\GameHashesData;
+use RetroAchievements\Data\Game\GameProgressionData;
+use RetroAchievements\Data\Game\RankAndScoreData;
 use RetroAchievements\Enums\AchievementDistributionFlags;
 use RetroAchievements\Exceptions\NotFoundException;
 
