@@ -60,6 +60,7 @@ function expectedUserAwards(): array
                 'awardDataExtra' => 1,
                 'displayOrder' => 0,
                 'title' => '~Homebrew~ 2048',
+                'consoleId' => 7,
                 'consoleName' => 'NES/Famicom',
                 'flags' => 0,
                 'imageIcon' => '/Images/066649.png',

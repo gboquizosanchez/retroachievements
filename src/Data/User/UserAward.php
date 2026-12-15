@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\User;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
@@ -21,11 +22,17 @@ final class UserAward extends Data
 
     public int $displayOrder;
 
-    public string $title;
+    public string | null $title;
 
-    public string $consoleName;
+    #[MapName('ConsoleID')]
+    public int | Optional | null $consoleId;
+
+    public string | null $consoleName;
 
     public int | null $flags;
 
     public string $imageIcon;
+
+    #[MapName('display_award_tier')]
+    public int | Optional | null $displayAwardTier;
 }

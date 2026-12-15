@@ -22,6 +22,8 @@ function fakeGameLeaderboards(): array
                 'Title' => 'November 2022 - Leaderboard of the Month - Green Hill Act 3',
                 'Description' => 'Complete this act in the fastest time!',
                 'Format' => 'TIME',
+                'Author' => 'Scott',
+                'AuthorULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'TopEntry' => [
                     'User' => 'Alexdatadestroyer',
                     'Score' => 1986,
@@ -44,6 +46,8 @@ function expectedGameLeaderboards(): array
                 'title' => 'November 2022 - Leaderboard of the Month - Green Hill Act 3',
                 'description' => 'Complete this act in the fastest time!',
                 'format' => 'TIME',
+                'author' => 'Scott',
+                'authorUlid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'topEntry' => [
                     'user' => 'Alexdatadestroyer',
                     'score' => 1986,

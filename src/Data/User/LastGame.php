@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\User;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
@@ -35,13 +36,15 @@ final class LastGame extends Data
 
     public string $imageBoxArt;
 
-    public string $publisher;
+    public string | null $publisher;
 
-    public string $developer;
+    public string | null $developer;
 
-    public string $genre;
+    public string | null $genre;
 
-    public string $released;
+    public string | null $released;
+
+    public string | Optional | null $releasedAtGranularity;
 
     public bool $isFinal;
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\User;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data\Game\GameExtendedData;
 use RetroAchievements\Enums\AwardKind;
 use Spatie\LaravelData\Attributes\{
@@ -17,6 +18,8 @@ final class GameInfoAndUserProgressData extends GameExtendedData
 {
     #[DataCollectionOf(AchievementWithUserProgress::class)]
     public array $achievements;
+
+    public int | Optional | null $userTotalPlaytime;
 
     public int $numAwardedToUser;
 

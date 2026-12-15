@@ -26,6 +26,8 @@ final class UserSummaryData extends Data
 
     public string $richPresenceMsg;
 
+    public string | Optional | null $richPresenceMsgDate;
+
     #[MapName('LastGameID')]
     public int $lastGameId;
 

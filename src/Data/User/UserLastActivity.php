@@ -9,6 +9,7 @@ use Spatie\LaravelData\Attributes\MapName;
 
 final class UserLastActivity extends Data
 {
+    #[MapName('ID')]
     public int $id = 0;
 
     public string | null $timestamp;

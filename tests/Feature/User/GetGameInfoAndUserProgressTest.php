@@ -56,11 +56,12 @@ function fakeGameInfoAndUserProgress(): array
                 'BadgeName' => '85541',
                 'DisplayOrder' => 0,
                 'MemAddr' => 'f5c41fa0b5fa0d5fbb8a74c598f18582',
-                'type' => null,
+                'Type' => 'progression',
                 'DateEarnedHardcore' => '2022-08-31 08:48:26',
                 'DateEarned' => '2022-08-31 08:48:26',
             ],
         ],
+        'UserTotalPlaytime' => 60,
         'NumAwardedToUser' => 10,
         'NumAwardedToUserHardcore' => 10,
         'NumDistinctPlayersCasual' => 759,
@@ -75,6 +76,7 @@ function expectedGameInfoAndUserProgress(): array
     return [
         'achievements' => [
             79434 => [
+                'type' => 'progression',
                 'dateEarned' => '2022-08-31 08:48:26',
                 'dateEarnedHardcore' => '2022-08-31 08:48:26',
                 'id' => 79434,
@@ -91,9 +93,9 @@ function expectedGameInfoAndUserProgress(): array
                 'badgeName' => '85541',
                 'displayOrder' => 0,
                 'memAddr' => 'f5c41fa0b5fa0d5fbb8a74c598f18582',
-                'type' => null,
             ],
         ],
+        'userTotalPlaytime' => 60,
         'numAwardedToUser' => 10,
         'numAwardedToUserHardcore' => 10,
         'userCompletion' => '66.67%',

@@ -20,7 +20,7 @@ class GameExtendedData extends Data
     public int $consoleId;
 
     #[MapName('ForumTopicID')]
-    public int $forumTopicId;
+    public int | null $forumTopicId;
 
     public int | null $flags;
 
@@ -33,13 +33,13 @@ class GameExtendedData extends Data
 
     public string $imageBoxArt;
 
-    public string $publisher;
+    public string | null $publisher;
 
-    public string $developer;
+    public string | null $developer;
 
-    public string $genre;
+    public string | null $genre;
 
-    public string $released;
+    public string | null $released;
 
     public string | null $releasedAtGranularity;
 
