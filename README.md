@@ -6,6 +6,7 @@
 
 **RetroAchievements.org API client for Laravel**
 
+[![CI](https://github.com/gboquizosanchez/retroachievements/actions/workflows/ci.yml/badge.svg)](https://github.com/gboquizosanchez/retroachievements/actions/workflows/ci.yml)
 [![Latest Stable Version](https://img.shields.io/packagist/v/gboquizosanchez/retroachievements.svg)](https://packagist.org/packages/gboquizosanchez/retroachievements)
 [![Total Downloads](https://img.shields.io/packagist/dt/gboquizosanchez/retroachievements.svg)](https://packagist.org/packages/gboquizosanchez/retroachievements)
 [![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4?logo=php&logoColor=white)](https://packagist.org/packages/gboquizosanchez/retroachievements)
