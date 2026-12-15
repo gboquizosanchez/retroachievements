@@ -52,7 +52,7 @@ use RetroAchievements\Models\RetroAchievements;
  * Start ticket methods.
  * @method static \RetroAchievements\Data|array<string, mixed> getTicketData(int|string|null $ticketId = null, int|null $offset = null, int|null $count = null, true|null $isGettingMostTicketedGame = null, string|null $username = null, int|string|null $gameId = null, true|null $isGettingTicketsForUnofficialAchievements = null, true|null $shouldReturnTicketsList = null, int|string|null $achievementId = null)
  * Start comment methods.
- * @method static \RetroAchievements\Data\Comment\CommentsData|array<string, mixed> getComments(string $type, int|null $id = null, int|null $count = null, int|null $offset = null)
+ * @method static \RetroAchievements\Data\Comment\CommentsData|array<string, mixed> getComments(string $type, int|string $id, int|null $count = null, int|null $offset = null)
  * Start leaderboard methods.
  * @method static \RetroAchievements\Data\Leaderboard\LeaderboardsData|array<string, mixed> getGameLeaderboards(int $gameId, int|null $count = null, int|null $offset = null)
  * @method static \RetroAchievements\Data\Leaderboard\LeaderboardEntriesData|array<string, mixed> getLeaderboardEntries(int $leaderboardId, int|null $count = null, int|null $offset = null)

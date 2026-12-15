@@ -72,7 +72,8 @@ final class RetroAchievements
                 Config::integer('retro-achievements.http.retry_sleep_ms', 100),
                 static fn(Throwable $exception): bool => $exception instanceof ConnectionException
                     || ($exception instanceof RequestException
-                        && $exception->response->serverError()),
+                        && ($exception->response->serverError()
+                            || $exception->response->status() === 429)),
                 throw: false,
             );
         }

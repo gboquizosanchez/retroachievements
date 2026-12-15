@@ -95,7 +95,7 @@ Requests use these settings (all in `config/retro-achievements.php`, under `http
 | Key | Env | Default | Meaning |
 | --- | --- | --- | --- |
 | `timeout` | `RA_HTTP_TIMEOUT` | `10` | Seconds to wait for the API. Laravel's own default is 30, so this is stricter than before. |
-| `retries` | `RA_HTTP_RETRIES` | `0` | Extra attempts after a connection failure or a 5xx answer. `0` means no retries (same as before). 401/404 are never retried. |
+| `retries` | `RA_HTTP_RETRIES` | `0` | Extra attempts after a connection failure, a 429 (rate limit) or a 5xx answer. `0` means no retries (same as before). 401/404 are never retried. |
 | `retry_sleep_ms` | `RA_HTTP_RETRY_SLEEP_MS` | `100` | Milliseconds between attempts. |
 
 ---

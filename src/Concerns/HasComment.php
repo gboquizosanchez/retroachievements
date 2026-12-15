@@ -21,7 +21,7 @@ trait HasComment
      */
     final public function getComments(
         string $type,
-        int $id,
+        int | string $id,
         int | null $count = null,
         int | null $offset = null,
     ): CommentsData | array {

@@ -58,8 +58,8 @@ return [
         | HTTP Retries
         |--------------------------------------------------------------------------
         |
-        | How many extra attempts are made after a connection failure or a
-        | 5xx answer. 0 (default) disables retries. Answers such as 401 or 404
+        | How many extra attempts are made after a connection failure, a 429
+        | (rate limit) or a 5xx answer. 0 (default) disables retries. Answers such as 401 or 404
         | are never retried.
         |
         */

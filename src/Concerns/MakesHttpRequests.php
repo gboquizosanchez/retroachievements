@@ -79,7 +79,9 @@ trait MakesHttpRequests
         }
 
         if (! json_validate($body)) {
-            throw new GenericException('Invalid JSON response');
+            throw new GenericException(
+                sprintf('Invalid JSON response (HTTP %d)', $status),
+            );
         }
 
         throw new GenericException($body);
