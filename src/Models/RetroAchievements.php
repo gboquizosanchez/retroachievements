@@ -25,6 +25,7 @@ use RetroAchievements\Concerns\{
     MakesHttpRequests,
 };
 use RetroAchievements\Data\AuthData;
+use RetroAchievements\Exceptions\GenericException;
 use RetroAchievements\Data;
 use Throwable;
 
@@ -88,7 +89,9 @@ final class RetroAchievements
             $this->url($endpoint, $parameters),
         );
 
-        assert(is_array($request));
+        if (! is_array($request)) {
+            throw new GenericException('Invalid JSON response');
+        }
 
         return $request;
     }

@@ -40,7 +40,14 @@ trait MakesHttpRequests
         if (! $this->isSuccessful($response)) {
             $this->handleRequestError($response);
         }
-        return json_decode($response->body(), true);
+
+        $body = $response->body();
+
+        if (! json_validate($body)) {
+            throw new GenericException('Invalid JSON response');
+        }
+
+        return json_decode($body, true);
     }
 
     private function isSuccessful(Response $response): bool
