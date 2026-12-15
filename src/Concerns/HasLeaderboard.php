@@ -25,7 +25,7 @@ trait HasLeaderboard
         int $gameId,
         int | null $count = null,
         int | null $offset = null,
-    ): LeaderBoardsData | array {
+    ): LeaderboardsData | array {
         $data = $this->call('API_GetGameLeaderboards.php', [
             'i' => $gameId,
             'c' => $count,

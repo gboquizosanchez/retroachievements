@@ -105,8 +105,6 @@ final class UserSummaryData extends Data
         if (isset($transformed['recentAchievements'])) {
             foreach ($this->recentAchievements as $gameId => $achievements) {
                 foreach ($achievements as $achievementId => $achievementData) {
-                    assert($achievementData instanceof ExtendedRecentAchievement);
-
                     $transformed['recentAchievements'][$gameId][$achievementId] =
                         $achievementData->transformed();
                 }
