@@ -15,6 +15,11 @@ trait HasLeaderboard
      * @link https://api-docs.retroachievements.org/v1/get-game-leaderboards.html
      *
      * @return \RetroAchievements\Data\Leaderboard\LeaderboardsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getGameLeaderboards(
         int $gameId,
@@ -34,6 +39,11 @@ trait HasLeaderboard
      * @link https://api-docs.retroachievements.org/v1/get-leaderboard-entries.html
      *
      * @return \RetroAchievements\Data\Leaderboard\LeaderboardEntriesData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getLeaderboardEntries(
         int $leaderboardId,

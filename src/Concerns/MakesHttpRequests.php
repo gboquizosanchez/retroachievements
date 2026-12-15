@@ -22,6 +22,11 @@ trait MakesHttpRequests
 
     /**
      * @param  array<string, mixed>  $payload
+     *
+     * @throws ConnectionFailedException
+     * @throws GenericException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
      */
     final public function request(string $uri, array $payload = []): mixed
     {

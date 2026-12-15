@@ -19,6 +19,11 @@ trait HasFeed
      * @param array<int, string>|null $desiredAwardKinds
      *
      * @return \RetroAchievements\Data\Feed\RecentTicketData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getRecentGameAwards(
         string | null $startDate = null,
@@ -42,6 +47,11 @@ trait HasFeed
      * @link https://api-docs.retroachievements.org/v1/get-active-claims.html
      *
      * @return \RetroAchievements\Data\Feed\ClaimData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getActiveClaims(): ClaimData | array
     {
@@ -54,6 +64,11 @@ trait HasFeed
      * @link https://api-docs.retroachievements.org/v1/get-claims.html
      *
      * @return \RetroAchievements\Data\Feed\ClaimData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getClaims(
         string $claimKind = 'completed',
@@ -87,6 +102,11 @@ trait HasFeed
      * @link https://api-docs.retroachievements.org/v1/get-top-ten-users.html
      *
      * @return \RetroAchievements\Data\Feed\TopTenUserData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getTopTenUsers(): TopTenUserData | array
     {

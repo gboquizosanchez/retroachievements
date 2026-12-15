@@ -15,6 +15,11 @@ trait HasSystem
      * @link https://api-docs.retroachievements.org/v1/get-console-ids.html
      *
      * @return \RetroAchievements\Data\System\SystemData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getConsoleIds(
         bool $shouldOnlyRetrieveActiveSystems = false,
@@ -32,6 +37,11 @@ trait HasSystem
      * @link https://api-docs.retroachievements.org/v1/get-game-list.html
      *
      * @return \RetroAchievements\Data\System\GameData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getGameList(
         int $consoleId,

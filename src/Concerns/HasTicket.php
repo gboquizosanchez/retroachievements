@@ -26,6 +26,11 @@ trait HasTicket
      * @link https://api-docs.retroachievements.org/v1/get-ticket-data/get-achievement-ticket-stats.html
      *
      * @return \RetroAchievements\Data|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getTicketData(
         int | string | null $ticketId = null,

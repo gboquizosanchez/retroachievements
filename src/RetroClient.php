@@ -13,44 +13,44 @@ use RetroAchievements\Models\RetroAchievements;
 
 /**
  * Start user methods.
- * @method static getUserProfile(string $username)
- * @method static getUserRecentAchievements(string $username, int|null $minutes = null)
- * @method static getAchievementsEarnedBetween(string $username, DateTime $fromDate, DateTime $toDate)
- * @method static getAchievementsEarnedOnDay(string $username, DateTime $onDate)
- * @method static getGameInfoAndUserProgress(string $username, int $gameId, true|null $shouldIncludeHighestAwardMetadata = null)
- * @method static getUserCompletionProgress(string $username, int $count = 100, int $offset = 0)
- * @method static getUserAwards(string $username)
- * @method static getUserClaims(string $username)
- * @method static getUserGameRankAndScore(string $username, int $gameId)
- * @method static getUserPoints(string $username)
- * @method static getUserProgress(string $username, array $gameIds)
- * @method static getUserRecentlyPlayedGames(string $username, int $count = 10, int $offset = 0)
- * @method static getUserSummary(string $username, int $recentGamesCount = 0, int $recentAchievementsCount = 10)
+ * @method static \RetroAchievements\Data\User\UserProfileData|array<string, mixed> getUserProfile(string $username)
+ * @method static \RetroAchievements\Data\User\UserRecentAchievementsData|array<string, mixed> getUserRecentAchievements(string $username, int|null $minutes = null)
+ * @method static \RetroAchievements\Data\User\DateUserAchievementsData|array<string, mixed> getAchievementsEarnedBetween(string $username, DateTime $fromDate, DateTime $toDate)
+ * @method static \RetroAchievements\Data\User\DateUserAchievementsData|array<string, mixed> getAchievementsEarnedOnDay(string $username, DateTime $onDate)
+ * @method static \RetroAchievements\Data\User\GameInfoAndUserProgressData|array<string, mixed> getGameInfoAndUserProgress(string $username, int $gameId, true|null $shouldIncludeHighestAwardMetadata = null)
+ * @method static \RetroAchievements\Data\User\UserCompletionProgressData|array<string, mixed> getUserCompletionProgress(string $username, int $count = 100, int $offset = 0)
+ * @method static \RetroAchievements\Data\User\UserAwardsData|array<string, mixed> getUserAwards(string $username)
+ * @method static \RetroAchievements\Data\User\UserClaimsData|array<string, mixed> getUserClaims(string $username)
+ * @method static \RetroAchievements\Data\User\UserGameRankAndScoreData|array<string, mixed> getUserGameRankAndScore(string $username, int $gameId)
+ * @method static \RetroAchievements\Data\User\UserPointsData|array<string, mixed> getUserPoints(string $username)
+ * @method static \RetroAchievements\Data\User\UserProgressData|array<string, mixed> getUserProgress(string $username, array<int, string|int> $gameIds)
+ * @method static \RetroAchievements\Data\User\UserRecentlyPlayedGamesData|array<string, mixed> getUserRecentlyPlayedGames(string $username, int $count = 10, int $offset = 0)
+ * @method static \RetroAchievements\Data\User\UserSummaryData|array<string, mixed> getUserSummary(string $username, int $recentGamesCount = 0, int $recentAchievementsCount = 10)
  * Start game methods.
- * @method static getGame(int $gameId)
- * @method static getGameExtended(int $gameId, bool $isRequestingUnofficialAchievements = false)
- * @method static getGameHashes(int $gameId)
- * @method static getAchievementCount(int $gameId)
- * @method static getAchievementDistribution(int $gameId, AchievementDistributionFlags|null $flags = null, bool|null $hardcore = null)
- * @method static getGameRankAndScore(int $gameId, string $type)
+ * @method static \RetroAchievements\Data\Game\GameData|array<string, mixed> getGame(int $gameId)
+ * @method static \RetroAchievements\Data\Game\GameExtendedData|array<string, mixed> getGameExtended(int $gameId, bool $isRequestingUnofficialAchievements = false)
+ * @method static \RetroAchievements\Data\Game\GameHashesData|array<string, mixed> getGameHashes(int $gameId)
+ * @method static \RetroAchievements\Data\Game\AchievementCountData|array<string, mixed> getAchievementCount(int $gameId)
+ * @method static array<string, mixed> getAchievementDistribution(int $gameId, AchievementDistributionFlags|null $flags = null, bool|null $hardcore = null)
+ * @method static \RetroAchievements\Data\Game\RankAndScoreData|array<string, mixed> getGameRankAndScore(int $gameId, string $type)
  * Start system methods.
- * @method static getConsoleIds(bool $shouldOnlyRetrieveActiveSystems = false, bool $shouldOnlyRetrieveGameSystems = false)
- * @method static getGameList(int $consoleId, bool $shouldOnlyRetrieveGamesWithAchievements = false, bool $shouldRetrieveGameHashes = false)
+ * @method static \RetroAchievements\Data\System\SystemData|array<string, mixed> getConsoleIds(bool $shouldOnlyRetrieveActiveSystems = false, bool $shouldOnlyRetrieveGameSystems = false)
+ * @method static \RetroAchievements\Data\System\GameData|array<string, mixed> getGameList(int $consoleId, bool $shouldOnlyRetrieveGamesWithAchievements = false, bool $shouldRetrieveGameHashes = false)
  * Start achievement methods.
- * @method static getAchievementUnlocks(int $achievementId, int|null $count = null, int|null $offset = null)
+ * @method static \RetroAchievements\Data\Achievement\AchievementUnlocksData|array<string, mixed> getAchievementUnlocks(int $achievementId, int|null $count = null, int|null $offset = null)
  * Start feed methods.
- * @method static getRecentGameAwards(string|null $startDate = null, int|null $count = null, int|null $offset = null, array|null $desiredAwardKinds = null)
- * @method static getActiveClaims()
- * @method static getClaims(string $claimKind = 'completed')
- * @method static getTopTenUsers()
- * @method static getAchievementOfTheWeek()
+ * @method static \RetroAchievements\Data\Feed\RecentTicketData|array<string, mixed> getRecentGameAwards(string|null $startDate = null, int|null $count = null, int|null $offset = null, array<int, string>|null $desiredAwardKinds = null)
+ * @method static \RetroAchievements\Data\Feed\ClaimData|array<string, mixed> getActiveClaims()
+ * @method static \RetroAchievements\Data\Feed\ClaimData|array<string, mixed> getClaims(string $claimKind = 'completed')
+ * @method static \RetroAchievements\Data\Feed\TopTenUserData|array<string, mixed> getTopTenUsers()
+ * @method static \RetroAchievements\Data\Feed\AchievementOfTheWeekData|array<string, mixed> getAchievementOfTheWeek()
  * Start ticket methods.
- * @method static getTicketData(int|string|null $ticketId = null, int|null $offset = null, int|null $count = null, true|null $isGettingMostTicketedGame = null, string|null $username = null, int|string|null $gameId = null, true|null $isGettingTicketsForUnofficialAchievements = null, true|null $shouldReturnTicketsList = null, int|string|null $achievementId = null)
+ * @method static \RetroAchievements\Data|array<string, mixed> getTicketData(int|string|null $ticketId = null, int|null $offset = null, int|null $count = null, true|null $isGettingMostTicketedGame = null, string|null $username = null, int|string|null $gameId = null, true|null $isGettingTicketsForUnofficialAchievements = null, true|null $shouldReturnTicketsList = null, int|string|null $achievementId = null)
  * Start comment methods.
- * @method static getComments(string $type, int|null $id = null, int|null $count = null, int|null $offset = null)
+ * @method static \RetroAchievements\Data\Comment\CommentsData|array<string, mixed> getComments(string $type, int|null $id = null, int|null $count = null, int|null $offset = null)
  * Start leaderboard methods.
- * @method static getGameLeaderboards(int $gameId, int|null $count = null, int|null $offset = null)
- * @method static getLeaderboardEntries(int $leaderboardId, int|null $count = null, int|null $offset = null)
+ * @method static \RetroAchievements\Data\Leaderboard\LeaderboardsData|array<string, mixed> getGameLeaderboards(int $gameId, int|null $count = null, int|null $offset = null)
+ * @method static \RetroAchievements\Data\Leaderboard\LeaderboardEntriesData|array<string, mixed> getLeaderboardEntries(int $leaderboardId, int|null $count = null, int|null $offset = null)
  *
  * @see RetroAchievements
  */
@@ -70,6 +70,11 @@ final class RetroClient extends Facade
      * @uses getUserCompletionProgress instead
      *
      * @return UserCompletedGamesData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      *
      * @deprecated
      */

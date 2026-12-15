@@ -28,6 +28,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-profile.html
      *
      * @return \RetroAchievements\Data\User\UserProfileData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserProfile(string $username): UserProfileData | array
     {
@@ -42,6 +47,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-recent-achievements.html
      *
      *  @return \RetroAchievements\Data\User\UserRecentAchievementsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserRecentAchievements(
         string $username,
@@ -63,6 +73,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-achievements-earned-between.html
      *
      * @return \RetroAchievements\Data\User\DateUserAchievementsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getAchievementsEarnedBetween(
         string $username,
@@ -86,6 +101,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-achievements-earned-on-day.html
      *
      * @return \RetroAchievements\Data\User\DateUserAchievementsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getAchievementsEarnedOnDay(
         string $username,
@@ -107,6 +127,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-game-info-and-user-progress.html
      *
      * @return \RetroAchievements\Data\User\GameInfoAndUserProgressData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getGameInfoAndUserProgress(
         string $username,
@@ -126,6 +151,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-completion-progress.html
      *
      * @return \RetroAchievements\Data\User\UserCompletionProgressData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserCompletionProgress(
         string $username,
@@ -145,6 +175,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-awards.html
      *
      * @return \RetroAchievements\Data\User\UserAwardsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserAwards(string $username): UserAwardsData | array
     {
@@ -159,6 +194,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-claims.html
      *
      * @return \RetroAchievements\Data\User\UserClaimsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserClaims(string $username): UserClaimsData | array
     {
@@ -173,6 +213,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-game-rank-and-score.html
      *
      * @return \RetroAchievements\Data\User\UserGameRankAndScoreData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserGameRankAndScore(
         string $username,
@@ -194,6 +239,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-points.html
      *
      * @return \RetroAchievements\Data\User\UserPointsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserPoints(string $username): UserPointsData | array
     {
@@ -210,6 +260,11 @@ trait HasUser
      * @param  array<int, string|int>  $gameIds
      *
      * @return \RetroAchievements\Data\User\UserProgressData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserProgress(
         string $username,
@@ -227,6 +282,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-recently-played-games.html
      *
      * @return \RetroAchievements\Data\User\UserRecentlyPlayedGamesData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserRecentlyPlayedGames(
         string $username,
@@ -250,6 +310,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-summary.html
      *
      * @return \RetroAchievements\Data\User\UserSummaryData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserSummary(
         string $username,
@@ -273,6 +338,11 @@ trait HasUser
      * @deprecated and added to keep updated the API docs.
      *
      * @uses getUserCompletionProgress instead
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserCompletedGames(
         string $username,
@@ -292,6 +362,11 @@ trait HasUser
      * @link https://api-docs.retroachievements.org/v1/get-user-want-to-play-list.html
      *
      * @return \RetroAchievements\Data\User\UserWantToPlayListData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getUserWantToPlayList(
         string $username,

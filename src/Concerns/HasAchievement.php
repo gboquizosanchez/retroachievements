@@ -12,6 +12,11 @@ trait HasAchievement
      * @link https://api-docs.retroachievements.org/v1/get-achievement-unlocks.html
      *
      * @return \RetroAchievements\Data\Achievement\AchievementUnlocksData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getAchievementUnlocks(
         int $achievementId,

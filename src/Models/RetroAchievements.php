@@ -25,7 +25,12 @@ use RetroAchievements\Concerns\{
     MakesHttpRequests,
 };
 use RetroAchievements\Data\AuthData;
-use RetroAchievements\Exceptions\GenericException;
+use RetroAchievements\Exceptions\{
+    ConnectionFailedException,
+    GenericException,
+    NotFoundException,
+    UnauthorizedException,
+};
 use RetroAchievements\Data;
 use Throwable;
 
@@ -74,6 +79,11 @@ final class RetroAchievements
     }
 
     /**
+     * @throws ConnectionFailedException
+     * @throws GenericException
+     * @throws NotFoundException
+     * @throws UnauthorizedException
+     *
      * @phpstan-ignore-next-line
      */
     public function call(

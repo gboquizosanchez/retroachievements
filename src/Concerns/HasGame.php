@@ -21,6 +21,11 @@ trait HasGame
      * @link https://api-docs.retroachievements.org/v1/get-game.html
      *
      * @return \RetroAchievements\Data\Game\GameData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getGame(int $gameId): GameData | array
     {
@@ -40,6 +45,11 @@ trait HasGame
      * @link https://api-docs.retroachievements.org/v1/get-game-extended.html
      *
      * @return \RetroAchievements\Data\Game\GameExtendedData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getGameExtended(
         int $gameId,
@@ -59,6 +69,11 @@ trait HasGame
      * @link https://api-docs.retroachievements.org/v1/get-game-hashes.html
      *
      * @return \RetroAchievements\Data\Game\GameHashesData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getGameHashes(int $gameId): GameHashesData | array
     {
@@ -73,6 +88,11 @@ trait HasGame
      * @link https://api-docs.retroachievements.org/v1/get-achievement-count.html
      *
      * @return \RetroAchievements\Data\Game\AchievementCountData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getAchievementCount(int $gameId): AchievementCountData | array
     {
@@ -87,6 +107,11 @@ trait HasGame
      * @link https://api-docs.retroachievements.org/v1/get-achievement-distribution.html
      *
      * @return array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getAchievementDistribution(
         int $gameId,
@@ -108,6 +133,11 @@ trait HasGame
      * @link https://api-docs.retroachievements.org/v1/get-game-rank-and-score.html
      *
      * @return \RetroAchievements\Data\Game\RankAndScoreData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
      */
     final public function getGameRankAndScore(
         int $gameId,
