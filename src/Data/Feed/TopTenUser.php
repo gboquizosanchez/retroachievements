@@ -13,4 +13,6 @@ final class TopTenUser extends Data
     public int $totalPoints;
 
     public int $totalRatioPoints;
+
+    public string | null $ulid = null;
 }

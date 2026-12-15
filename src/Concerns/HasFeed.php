@@ -119,12 +119,11 @@ trait HasFeed
         $items = [];
 
         foreach ($data as $item) {
-            [$user, $points, $ratioPoints] = $item;
-
             $items[] = [
-                'username' => $user,
-                'totalPoints' => $points,
-                'totalRatioPoints' => $ratioPoints,
+                'username' => $item[1],
+                'totalPoints' => $item[2],
+                'totalRatioPoints' => $item[3],
+                'ulid' => $item[4] ?? null,
             ];
         }
 
