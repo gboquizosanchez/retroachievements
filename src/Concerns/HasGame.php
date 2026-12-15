@@ -13,6 +13,7 @@ use RetroAchievements\Data\Game\{
     RankAndScoreData,
 };
 use RetroAchievements\Enums\AchievementDistributionFlags;
+use RetroAchievements\Exceptions\NotFoundException;
 
 trait HasGame
 {
@@ -26,6 +27,11 @@ trait HasGame
         $data = $this->call('API_GetGame.php', [
             'i' => $gameId,
         ]);
+
+        // An unknown game id answers HTTP 200 with an empty JSON list.
+        if ($data === []) {
+            throw new NotFoundException("Game {$gameId} was not found.");
+        }
 
         return $this->response($data, GameData::class);
     }

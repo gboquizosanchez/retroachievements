@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
 use RetroAchievements\Data\Game\GameData;
+use RetroAchievements\Exceptions\NotFoundException;
 use RetroAchievements\RetroClient;
 
 /** @see \RetroAchievements\Concerns\HasGame::getGame */
@@ -86,3 +88,31 @@ it('given a game ID, retrieves basic metadata about the game in array mode with 
     expect($response)
         ->toBe(fakeGame());
 });
+
+it('throws NotFoundException when the game does not exist', function (): void {
+    fakeEmptyList();
+
+    RetroClient::getGame(gameId: 999999999);
+})->throws(NotFoundException::class, 'Game 999999999 was not found.');
+
+it('throws NotFoundException for an unknown game in array mode', function (): void {
+    $this->app['config']->set('retro-achievements.mapping.dto', false);
+    fakeEmptyList();
+
+    RetroClient::getGame(gameId: 999999999);
+})->throws(NotFoundException::class);
+
+it('throws NotFoundException for an unknown game in raw mode', function (): void {
+    $this->app['config']->set('retro-achievements.mapping.raw_properties', true);
+    $this->app['config']->set('retro-achievements.mapping.dto', false);
+    fakeEmptyList();
+
+    RetroClient::getGame(gameId: 999999999);
+})->throws(NotFoundException::class);
+
+function fakeEmptyList(): void
+{
+    // beforeEach already registered a catch-all stub, so start from a clean factory.
+    Http::swap(new Factory());
+    Http::fake(['*' => Http::response('[]', 200)]);
+}
