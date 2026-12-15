@@ -26,6 +26,10 @@ use RetroAchievements\Models\RetroAchievements;
  * @method static \RetroAchievements\Data\User\UserProgressData|array<string, mixed> getUserProgress(string $username, array<int, string|int> $gameIds)
  * @method static \RetroAchievements\Data\User\UserRecentlyPlayedGamesData|array<string, mixed> getUserRecentlyPlayedGames(string $username, int $count = 10, int $offset = 0)
  * @method static \RetroAchievements\Data\User\UserSummaryData|array<string, mixed> getUserSummary(string $username, int $recentGamesCount = 0, int $recentAchievementsCount = 10)
+ * @method static \RetroAchievements\Data\User\UserGameLeaderboardsData|array<string, mixed> getUserGameLeaderboards(string $username, int $gameId, int|null $count = null, int|null $offset = null)
+ * @method static \RetroAchievements\Data\User\UserSetRequestsData|array<string, mixed> getUserSetRequests(string|null $username = null, bool $includeAll = false)
+ * @method static \RetroAchievements\Data\User\UsersFollowingMeData|array<string, mixed> getUsersFollowingMe(int|null $count = null, int|null $offset = null)
+ * @method static \RetroAchievements\Data\User\UsersIFollowData|array<string, mixed> getUsersIFollow(int|null $count = null, int|null $offset = null)
  * Start game methods.
  * @method static \RetroAchievements\Data\Game\GameData|array<string, mixed> getGame(int $gameId)
  * @method static \RetroAchievements\Data\Game\GameExtendedData|array<string, mixed> getGameExtended(int $gameId, bool $isRequestingUnofficialAchievements = false)
@@ -33,6 +37,7 @@ use RetroAchievements\Models\RetroAchievements;
  * @method static \RetroAchievements\Data\Game\AchievementCountData|array<string, mixed> getAchievementCount(int $gameId)
  * @method static array<string, mixed> getAchievementDistribution(int $gameId, AchievementDistributionFlags|null $flags = null, bool|null $hardcore = null)
  * @method static \RetroAchievements\Data\Game\RankAndScoreData|array<string, mixed> getGameRankAndScore(int $gameId, string $type)
+ * @method static \RetroAchievements\Data\Game\GameProgressionData|array<string, mixed> getGameProgression(int $gameId, bool $preferHardcore = false)
  * Start system methods.
  * @method static \RetroAchievements\Data\System\SystemData|array<string, mixed> getConsoleIds(bool $shouldOnlyRetrieveActiveSystems = false, bool $shouldOnlyRetrieveGameSystems = false)
  * @method static \RetroAchievements\Data\System\GameData|array<string, mixed> getGameList(int $consoleId, bool $shouldOnlyRetrieveGamesWithAchievements = false, bool $shouldRetrieveGameHashes = false)

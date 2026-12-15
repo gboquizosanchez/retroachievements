@@ -12,14 +12,18 @@ use RetroAchievements\Data\User\{
     UserClaimsData,
     UserCompletedGamesData,
     UserCompletionProgressData,
+    UserGameLeaderboardsData,
     UserGameRankAndScoreData,
     UserPointsData,
     UserProfileData,
     UserProgressData,
     UserRecentAchievementsData,
     UserRecentlyPlayedGamesData,
+    UserSetRequestsData,
     UserSummaryData,
     UserWantToPlayListData,
+    UsersFollowingMeData,
+    UsersIFollowData,
 };
 
 trait HasUser
@@ -380,5 +384,97 @@ trait HasUser
         ]);
 
         return $this->response($data, UserWantToPlayListData::class);
+    }
+
+    /**
+     * @link https://api-docs.retroachievements.org/v1/get-user-game-leaderboards.html
+     *
+     * @return \RetroAchievements\Data\User\UserGameLeaderboardsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
+     */
+    final public function getUserGameLeaderboards(
+        string $username,
+        int $gameId,
+        int | null $count = null,
+        int | null $offset = null,
+    ): UserGameLeaderboardsData | array {
+        $data = $this->call('API_GetUserGameLeaderboards.php', [
+            'u' => $username,
+            'i' => $gameId,
+            'c' => $count,
+            'o' => $offset,
+        ]);
+
+        return $this->response($data, UserGameLeaderboardsData::class);
+    }
+
+    /**
+     * @link https://api-docs.retroachievements.org/v1/get-user-set-requests.html
+     *
+     * @return \RetroAchievements\Data\User\UserSetRequestsData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
+     */
+    final public function getUserSetRequests(
+        string | null $username = null,
+        bool $includeAll = false,
+    ): UserSetRequestsData | array {
+        $data = $this->call('API_GetUserSetRequests.php', [
+            'u' => $username,
+            't' => $includeAll ? 1 : null,
+        ]);
+
+        return $this->response($data, UserSetRequestsData::class);
+    }
+
+    /**
+     * @link https://api-docs.retroachievements.org/v1/get-users-following-me.html
+     *
+     * @return \RetroAchievements\Data\User\UsersFollowingMeData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
+     */
+    final public function getUsersFollowingMe(
+        int | null $count = null,
+        int | null $offset = null,
+    ): UsersFollowingMeData | array {
+        $data = $this->call('API_GetUsersFollowingMe.php', [
+            'c' => $count,
+            'o' => $offset,
+        ]);
+
+        return $this->response($data, UsersFollowingMeData::class);
+    }
+
+    /**
+     * @link https://api-docs.retroachievements.org/v1/get-users-i-follow.html
+     *
+     * @return \RetroAchievements\Data\User\UsersIFollowData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
+     */
+    final public function getUsersIFollow(
+        int | null $count = null,
+        int | null $offset = null,
+    ): UsersIFollowData | array {
+        $data = $this->call('API_GetUsersIFollow.php', [
+            'c' => $count,
+            'o' => $offset,
+        ]);
+
+        return $this->response($data, UsersIFollowData::class);
     }
 }

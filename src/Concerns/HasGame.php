@@ -10,6 +10,7 @@ use RetroAchievements\Data\Game\{
     GameData,
     GameExtendedData,
     GameHashesData,
+    GameProgressionData,
     RankAndScoreData,
 };
 use RetroAchievements\Enums\AchievementDistributionFlags;
@@ -155,5 +156,27 @@ trait HasGame
         ]);
 
         return $this->response($data, RankAndScoreData::class, 'rankAndScores');
+    }
+
+    /**
+     * @link https://api-docs.retroachievements.org/v1/get-game-progression.html
+     *
+     * @return \RetroAchievements\Data\Game\GameProgressionData|array<string, mixed>
+     *
+     * @throws \RetroAchievements\Exceptions\ConnectionFailedException
+     * @throws \RetroAchievements\Exceptions\GenericException
+     * @throws \RetroAchievements\Exceptions\NotFoundException
+     * @throws \RetroAchievements\Exceptions\UnauthorizedException
+     */
+    final public function getGameProgression(
+        int $gameId,
+        bool $preferHardcore = false,
+    ): GameProgressionData | array {
+        $data = $this->call('API_GetGameProgression.php', [
+            'i' => $gameId,
+            'h' => $preferHardcore ? 1 : null,
+        ]);
+
+        return $this->response($data, GameProgressionData::class);
     }
 }
