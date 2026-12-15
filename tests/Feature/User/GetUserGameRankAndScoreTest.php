@@ -19,8 +19,8 @@ function fakeUserGameRankAndScore(): array
         [
             'User' => 'Cheke',
             'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
-            'Rank' => 33581,
-            'Score' => 5,
+            'UserRank' => 33581,
+            'TotalScore' => 5,
             'LastAward' => '2024-01-26 00:28:54',
         ],
     ];

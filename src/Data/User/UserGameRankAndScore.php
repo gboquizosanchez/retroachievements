@@ -17,8 +17,10 @@ final class UserGameRankAndScore extends Data
     #[MapName('ULID')]
     public string | Optional $ulid;
 
-    public int $rank;
+    #[MapName('UserRank')]
+    public int | null $rank;
 
+    #[MapName('TotalScore')]
     public int $score;
 
     public string $lastAward;
