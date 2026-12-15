@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace RetroAchievements\Concerns;
 
 use Illuminate\Http\Client\{
+    ConnectionException,
     PendingRequest,
     Response,
 };
 use RetroAchievements\Exceptions\{
+    ConnectionFailedException,
     GenericException,
     NotFoundException,
     UnauthorizedException,
@@ -25,7 +27,15 @@ trait MakesHttpRequests
     {
         $options = $payload === [] ? $payload : ['form_params' => $payload];
 
-        $response = $this->client->send('GET', $uri, $options);
+        try {
+            $response = $this->client->send('GET', $uri, $options);
+        } catch (ConnectionException) {
+            // The original message carries the full URL, API key included,
+            // so it is dropped on purpose and not chained as previous.
+            throw new ConnectionFailedException(
+                'Could not connect to the RetroAchievements API.',
+            );
+        }
 
         if (! $this->isSuccessful($response)) {
             $this->handleRequestError($response);
