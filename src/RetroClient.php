@@ -40,7 +40,7 @@ use RetroAchievements\Models\RetroAchievements;
  * @method static \RetroAchievements\Data\Game\GameProgressionData|array<string, mixed> getGameProgression(int $gameId, bool $preferHardcore = false)
  * Start system methods.
  * @method static \RetroAchievements\Data\System\SystemData|array<string, mixed> getConsoleIds(bool $shouldOnlyRetrieveActiveSystems = false, bool $shouldOnlyRetrieveGameSystems = false)
- * @method static \RetroAchievements\Data\System\GameData|array<string, mixed> getGameList(int $consoleId, bool $shouldOnlyRetrieveGamesWithAchievements = false, bool $shouldRetrieveGameHashes = false)
+ * @method static \RetroAchievements\Data\System\GameData|array<string, mixed> getGameList(int $consoleId, bool $shouldOnlyRetrieveGamesWithAchievements = false, bool $shouldRetrieveGameHashes = false, int|null $count = null, int|null $offset = null)
  * Start achievement methods.
  * @method static \RetroAchievements\Data\Achievement\AchievementUnlocksData|array<string, mixed> getAchievementUnlocks(int $achievementId, int|null $count = null, int|null $offset = null)
  * Start feed methods.

@@ -47,11 +47,15 @@ trait HasSystem
         int $consoleId,
         bool $shouldOnlyRetrieveGamesWithAchievements = false,
         bool $shouldRetrieveGameHashes = false,
+        int | null $count = null,
+        int | null $offset = null,
     ): GameData | array {
         $data = $this->call('API_GetGameList.php', [
             'i' => $consoleId,
             'f' => $shouldOnlyRetrieveGamesWithAchievements,
             'h' => $shouldRetrieveGameHashes,
+            'c' => $count,
+            'o' => $offset,
         ]);
 
         return $this->response($data, GameData::class, 'games');

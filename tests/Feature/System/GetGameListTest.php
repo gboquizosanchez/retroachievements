@@ -89,3 +89,23 @@ it('retrieves a list of console IDs and their names and cleans properties in arr
     expect($response)
         ->toBe(fakeGameList());
 });
+
+it('sends count and offset for pagination', function (): void {
+    RetroClient::getGameList(consoleId: 1, count: 50, offset: 100);
+
+    Http::assertSent(static function ($request): bool {
+        parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
+        return $query['c'] === '50' && $query['o'] === '100';
+    });
+});
+
+it('does not send count and offset by default', function (): void {
+    RetroClient::getGameList(consoleId: 1);
+
+    Http::assertSent(static function ($request): bool {
+        parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
+        return ! array_key_exists('c', $query) && ! array_key_exists('o', $query);
+    });
+});
