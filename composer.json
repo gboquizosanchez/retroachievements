@@ -27,18 +27,21 @@
   },
   "require": {
     "php": "^8.3",
+    "illuminate/http": "^12.0||^13.0",
+    "illuminate/support": "^12.0||^13.0",
     "spatie/laravel-data": "^4.6"
   },
   "require-dev": {
     "friendsofphp/php-cs-fixer": "^3.64",
     "hermes/dependencies": "^1.1",
-    "larastan/larastan": "^2.9",
-    "orchestra/testbench": "^9.1",
+    "larastan/larastan": "^3.0",
+    "orchestra/testbench": "^10.0||^11.0",
     "pestphp/pest": "^3.5"
   },
   "scripts": {
     "fix": "./vendor/bin/php-cs-fixer fix",
     "static": "./vendor/bin/phpstan analyse",
+    "test": "./vendor/bin/pest",
     "all": [
       "@fix",
       "@static"
