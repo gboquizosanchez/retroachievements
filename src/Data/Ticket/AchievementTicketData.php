@@ -7,6 +7,7 @@ namespace RetroAchievements\Data\Ticket;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
+use Spatie\LaravelData\Optional;
 
 #[MapName(StudlyCaseMapper::class)]
 final class AchievementTicketData extends Data
@@ -17,6 +18,8 @@ final class AchievementTicketData extends Data
     public string $achievementTitle;
 
     public string $achievementDescription;
+
+    public string | Optional | null $achievementType;
 
     #[MapName('URL')]
     public string $url;

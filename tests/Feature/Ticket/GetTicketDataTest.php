@@ -26,6 +26,7 @@ it('given only a ticket ID, retrieves ticket data', function (): void {
             'Points' => 25,
             'BadgeName' => '61993',
             'AchievementAuthor' => 'PManningFan1618',
+            'AchievementAuthorULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'GameID' => 1474,
             'ConsoleName' => 'NES/Famicom',
             'GameTitle' => 'Friday the 13th',
@@ -36,8 +37,10 @@ it('given only a ticket ID, retrieves ticket data', function (): void {
             'Hardcore' => null,
             'ReportNotes' => 'This lacks a ResetIf when the game is reset',
             'ReportedBy' => 'Thoreau',
+            'ReportedByULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'ResolvedAt' => '2019-11-15 01:50:41',
             'ResolvedBy' => 'televandalist',
+            'ResolvedByULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'ReportStateDescription' => 'Resolved',
             'ReportTypeDescription' => 'Triggered at the wrong time',
             'URL' => 'https://retroachievements.org/ticket/10000',
@@ -58,6 +61,7 @@ it('given only a ticket ID, retrieves ticket data', function (): void {
             'points' => 25,
             'badgeName' => '61993',
             'achievementAuthor' => 'PManningFan1618',
+            'achievementAuthorUlid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'gameId' => 1474,
             'consoleName' => 'NES/Famicom',
             'gameTitle' => 'Friday the 13th',
@@ -68,8 +72,10 @@ it('given only a ticket ID, retrieves ticket data', function (): void {
             'hardcore' => null,
             'reportNotes' => 'This lacks a ResetIf when the game is reset',
             'reportedBy' => 'Thoreau',
+            'reportedByUlid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'resolvedAt' => '2019-11-15 01:50:41',
             'resolvedBy' => 'televandalist',
+            'resolvedByUlid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'reportStateDescription' => 'Resolved',
             'reportTypeDescription' => 'Triggered at the wrong time',
             'url' => 'https://retroachievements.org/ticket/10000',
@@ -90,6 +96,7 @@ it('given no IDs, retrieves a list of recent tickets', function (): void {
                 'Points' => 10,
                 'BadgeName' => '490202',
                 'AchievementAuthor' => 'Wulden',
+                'AchievementAuthorULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'GameID' => 1888,
                 'ConsoleName' => 'NES/Famicom',
                 'GameTitle' => 'Solar Jetman: Hunt for the Golden Warpship',
@@ -106,8 +113,10 @@ it('given no IDs, retrieves a list of recent tickets', function (): void {
                     Emulator: RetroArch (mesen 0.9.9)\n
                     Emulator Version: 1.15.0",
                 'ReportedBy' => 'Zouiguipopo',
+                'ReportedByULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'ResolvedAt' => null,
                 'ResolvedBy' => null,
+                'ResolvedByULID' => null,
                 'ReportState' => 1,
                 'ReportStateDescription' => 'Open',
                 'Hardcore' => 1,
@@ -133,6 +142,7 @@ it('given no IDs, retrieves a list of recent tickets', function (): void {
                     'points' => 10,
                     'badgeName' => '490202',
                     'achievementAuthor' => 'Wulden',
+                    'achievementAuthorUlid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                     'gameId' => 1888,
                     'consoleName' => 'NES/Famicom',
                     'gameTitle' => 'Solar Jetman: Hunt for the Golden Warpship',
@@ -150,8 +160,10 @@ it('given no IDs, retrieves a list of recent tickets', function (): void {
                     Emulator: RetroArch (mesen 0.9.9)\n
                     Emulator Version: 1.15.0",
                     'reportedBy' => 'Zouiguipopo',
+                    'reportedByUlid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                     'resolvedAt' => null,
                     'resolvedBy' => null,
+                    'resolvedByUlid' => null,
                     'reportStateDescription' => 'Open',
                     'reportTypeDescription' => 'Did not trigger',
                 ],
@@ -210,6 +222,7 @@ it("can retrieve metadata about a user's tickets", function (): void {
     Http::fake([
         '*' => [
             'User' => 'Cheke',
+            'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'Open' => 0,
             'Closed' => 2,
             'Resolved' => 1,
@@ -225,6 +238,7 @@ it("can retrieve metadata about a user's tickets", function (): void {
         ->and($response->transformed())
         ->toBe([
             'user' => 'Cheke',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'open' => 0,
             'closed' => 2,
             'resolved' => 1,
@@ -281,4 +295,22 @@ it("can retrieve metadata about an achievement's tickets", function (): void {
             'url' => 'https://retroachievements.org/achievement/3237/tickets',
             'openTickets' => 0,
         ]);
+});
+
+it('resolves game ticket stats even when unofficial achievements are requested', function (): void {
+    Http::swap(new Illuminate\Http\Client\Factory());
+    Http::fake(['*' => Http::response([
+        'GameID' => 14402,
+        'GameTitle' => 'Dragster',
+        'ConsoleName' => 'Atari 2600',
+        'OpenTickets' => 0,
+        'URL' => 'https://retroachievements.org/game/14402/tickets',
+    ])]);
+
+    $response = RetroClient::getTicketData(
+        gameId: 14402,
+        isGettingTicketsForUnofficialAchievements: true,
+    );
+
+    expect($response)->toBeInstanceOf(GameTicketData::class);
 });

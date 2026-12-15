@@ -86,14 +86,6 @@ trait HasTicket
             return $this->response($data, Ticket::class);
         }
 
-        if (isset($parameters['f'])) {
-            return $this->response($data, MostTicketedData::class);
-        }
-
-        if (isset($parameters['o']) || isset($parameters['c'])) {
-            return $this->response($data, RecentTicketData::class);
-        }
-
         if (isset($parameters['u'])) {
             return $this->response($data, UserTicketData::class);
         }
@@ -104,6 +96,10 @@ trait HasTicket
 
         if (isset($parameters['a'])) {
             return $this->response($data, AchievementTicketData::class);
+        }
+
+        if (isset($parameters['f'])) {
+            return $this->response($data, MostTicketedData::class);
         }
 
         return $this->response($data, RecentTicketData::class);
