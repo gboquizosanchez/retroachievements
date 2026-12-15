@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\Feed;
 
-use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\{
     DataCollectionOf,
@@ -15,49 +14,25 @@ use Spatie\LaravelData\Mappers\StudlyCaseMapper;
 #[MapName(StudlyCaseMapper::class)]
 final class AchievementOfTheWeekData extends Data
 {
-    #[MapName('ID')]
-    public int $id;
+    public AchievementOfTheWeekAchievement $achievement;
 
-    public string $title;
+    public Console | null $console = null;
 
-    public string $description;
+    public ForumTopic | null $forumTopic = null;
 
-    public int $points;
+    public Game | null $game = null;
 
-    public int $trueRatio;
+    public string | null $startAt = null;
 
-    public string $author;
-
-    #[MapName('AuthorULID')]
-    public string | Optional $authorUlid;
-
-    public string | null $type;
-
-    public string $badgeName;
-
-    public string $dateCreated;
-
-    public string $dateModified;
-
-    public string $badgeUrl;
-
-    public Console $console;
-
-    public ForumTopic $forumTopic;
-
-    public Game $game;
-
-    public string $startAt;
-
-    public int $totalPlayers;
+    public int $totalPlayers = 0;
 
     /**
      * @var array<int, AchievementUnlocks>
      */
     #[DataCollectionOf(AchievementUnlocks::class)]
-    public array $unlocks;
+    public array $unlocks = [];
 
-    public int $unlocksCount;
+    public int $unlocksCount = 0;
 
-    public int $unlocksHardcoreCount;
+    public int $unlocksHardcoreCount = 0;
 }
