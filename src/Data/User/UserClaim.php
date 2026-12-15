@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\User;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
@@ -15,6 +16,9 @@ final class UserClaim extends Data
     public int $id;
 
     public string $user;
+
+    #[MapName('ULID')]
+    public string | Optional $ulid;
 
     #[MapName('GameID')]
     public int $gameId;

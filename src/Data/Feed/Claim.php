@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\Feed;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use RetroAchievements\Enums\ClaimType;
 use RetroAchievements\Enums\Feed\{
@@ -20,6 +21,9 @@ final class Claim extends Data
     public int $id;
 
     public string $user;
+
+    #[MapName('ULID')]
+    public string | Optional $ulid;
 
     #[MapName('GameID')]
     public int $gameId;

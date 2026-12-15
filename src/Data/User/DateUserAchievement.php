@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\User;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
@@ -31,6 +32,9 @@ final class DateUserAchievement extends Data
     public string | null $type;
 
     public string $author;
+
+    #[MapName('AuthorULID')]
+    public string | Optional $authorUlid;
 
     public string $gameTitle;
 

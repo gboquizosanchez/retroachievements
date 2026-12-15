@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\Game;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
@@ -27,6 +28,9 @@ class Achievement extends Data
     public int $trueRatio;
 
     public string $author;
+
+    #[MapName('AuthorULID')]
+    public string | Optional $authorUlid;
 
     public string $dateModified;
 

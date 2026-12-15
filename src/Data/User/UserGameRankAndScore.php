@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\User;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\StudlyCaseMapper;
@@ -12,6 +13,9 @@ use Spatie\LaravelData\Mappers\StudlyCaseMapper;
 final class UserGameRankAndScore extends Data
 {
     public string $user;
+
+    #[MapName('ULID')]
+    public string | Optional $ulid;
 
     public int $rank;
 

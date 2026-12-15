@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\Feed;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\{
     DataCollectionOf,
@@ -26,6 +27,9 @@ final class AchievementOfTheWeekData extends Data
     public int $trueRatio;
 
     public string $author;
+
+    #[MapName('AuthorULID')]
+    public string | Optional $authorUlid;
 
     public string | null $type;
 

@@ -19,6 +19,7 @@ function fakeClaims(): array
         [
             'ID' => 13334,
             'User' => 'Gloves',
+            'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'GameID' => 29046,
             'GameTitle' => '~Homebrew~ Scrolls of Fire',
             'GameIcon' => '/Images/098479.png',
@@ -38,6 +39,7 @@ function fakeClaims(): array
         [
             'ID' => 13329,
             'User' => 'BahamutVoid',
+            'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'GameID' => 1,
             'GameTitle' => 'Sonic the Hedgehog',
             'GameIcon' => '/Images/085573.png',
@@ -63,6 +65,7 @@ function expectedClaims(): array
         [
             'id' => 13334,
             'user' => 'Gloves',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'gameId' => 29046,
             'gameTitle' => '~Homebrew~ Scrolls of Fire',
             'gameIcon' => '/Images/098479.png',
@@ -81,6 +84,7 @@ function expectedClaims(): array
         ], [
             'id' => 13329,
             'user' => 'BahamutVoid',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'gameId' => 1,
             'gameTitle' => 'Sonic the Hedgehog',
             'gameIcon' => '/Images/085573.png',

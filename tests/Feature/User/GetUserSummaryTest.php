@@ -17,6 +17,7 @@ function fakeUserSummary(): array
 {
     return [
         'User' => 'Cheke',
+        'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
         'MemberSince' => '2016-12-15 03:33:00',
         'LastActivity' => [
             'ID' => 0,
@@ -142,6 +143,7 @@ function expectedUserSummary(): array
 {
     return [
         'user' => 'Cheke',
+        'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
         'memberSince' => '2016-12-15 03:33:00',
         'lastActivity' => [
             'id' => 0,

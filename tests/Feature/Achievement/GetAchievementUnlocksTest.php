@@ -23,6 +23,7 @@ function fakeAchievementUnlocks(): array
             'Points' => 5,
             'TrueRatio' => 7,
             'Author' => 'Scott',
+            'AuthorULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'DateCreated' => '2012-11-02 00:03:12',
             'DateModified' => '2022-06-11 16:52:35',
             'Type' => 'progression',
@@ -41,6 +42,7 @@ function fakeAchievementUnlocks(): array
         'Unlocks' => [
             [
                 'User' => 'Trust20',
+                'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'RAPoints' => 348,
                 'RASoftcorePoints' => 636,
                 'DateAwarded' => '2024-06-11T21:22:03.000000Z1',
@@ -60,6 +62,7 @@ function expectedAchievementUnlocks(): array
             'points' => 5,
             'trueRatio' => 7,
             'author' => 'Scott',
+            'authorUlid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'dateCreated' => '2012-11-02 00:03:12',
             'dateModified' => '2022-06-11 16:52:35',
             'type' => 'progression',
@@ -78,6 +81,7 @@ function expectedAchievementUnlocks(): array
         'unlocks' => [
             [
                 'user' => 'Trust20',
+                'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'raPoints' => 348,
                 'raSoftcorePoints' => 636,
                 'dateAwarded' => '2024-06-11T21:22:03.000000Z1',

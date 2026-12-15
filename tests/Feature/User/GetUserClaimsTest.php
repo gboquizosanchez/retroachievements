@@ -19,6 +19,7 @@ function fakeUserClaims(): array
         [
             'ID' => 13185,
             'User' => 'Jamiras',
+            'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'GameID' => 8991,
             'GameTitle' => 'Double Moon Densetsu',
             'GameIcon' => '/Images/071237.png',
@@ -38,6 +39,7 @@ function fakeUserClaims(): array
         [
             'ID' => 12544,
             'User' => 'Jamiras',
+            'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'GameID' => 4064,
             'GameTitle' => 'Block Kuzushi',
             'GameIcon' => '/Images/097454.png',
@@ -63,6 +65,7 @@ function expectedUserClaims(): array
         [
             'id' => 13185,
             'user' => 'Jamiras',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'gameId' => 8991,
             'gameTitle' => 'Double Moon Densetsu',
             'gameIcon' => '/Images/071237.png',
@@ -82,6 +85,7 @@ function expectedUserClaims(): array
         [
             'id' => 12544,
             'user' => 'Jamiras',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'gameId' => 4064,
             'gameTitle' => 'Block Kuzushi',
             'gameIcon' => '/Images/097454.png',

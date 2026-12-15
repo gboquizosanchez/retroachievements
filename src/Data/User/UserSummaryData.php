@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements\Data\User;
 
+use Spatie\LaravelData\Optional;
 use RetroAchievements\Data;
 use Spatie\LaravelData\Attributes\{
     DataCollectionOf,
@@ -15,6 +16,9 @@ use Spatie\LaravelData\Mappers\StudlyCaseMapper;
 final class UserSummaryData extends Data
 {
     public string $user;
+
+    #[MapName('ULID')]
+    public string | Optional $ulid;
 
     public string $memberSince;
 

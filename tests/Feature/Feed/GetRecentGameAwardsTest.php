@@ -21,6 +21,7 @@ function fakeRecentGameAwards(): array
         'Results' => [
             [
                 'User' => 'DeanXP',
+                'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'AwardKind' => 'mastered',
                 'AwardDate' => '2024-06-13T23:57:05+00:00',
                 'GameID' => 1555,
@@ -29,6 +30,7 @@ function fakeRecentGameAwards(): array
                 'ConsoleName' => 'NES/Famicom',
             ],[
                 'User' => 'CuddleBugs',
+                'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'AwardKind' => 'beaten-hardcore',
                 'AwardDate' => '2024-06-14T22:36:42+00:00',
                 'GameID' => 2251,
@@ -47,6 +49,7 @@ function expectedRecentGameAwards(): array
         'total' => 371335,
         'results' => [[
             'user' => 'DeanXP',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'awardKind' => 'mastered',
             'awardDate' => '2024-06-13T23:57:05+00:00',
             'gameId' => 1555,
@@ -55,6 +58,7 @@ function expectedRecentGameAwards(): array
             'consoleName' => 'NES/Famicom',
         ],[
             'user' => 'CuddleBugs',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'awardKind' => 'beaten-hardcore',
             'awardDate' => '2024-06-14T22:36:42+00:00',
             'gameId' => 2251,

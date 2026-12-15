@@ -16,6 +16,7 @@ function fakeGameRankAndScore(): array
     return [
         [
             'User' => 'Crazeuh',
+            'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'NumAchievements' => 36,
             'TotalScore' => 305,
             'LastAward' => '2024-06-12 10:26:14',
@@ -28,6 +29,7 @@ function expectedRankAndScore(): array
     return [
         [
             'user' => 'Crazeuh',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'numAchievements' => 36,
             'totalScore' => 305,
             'lastAward' => '2024-06-12 10:26:14',

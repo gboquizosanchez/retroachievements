@@ -19,6 +19,7 @@ function fakeActiveClaims(): array
         [
             'ID' => 13352,
             'User' => 'NamcoPlayer9871',
+            'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'GameID' => 2742,
             'GameTitle' => 'Cosmo Gang: The Video',
             'GameIcon' => '/Images/000001.png',
@@ -37,6 +38,7 @@ function fakeActiveClaims(): array
         ], [
             'ID' => 13351,
             'User' => 'Cheatsalot123',
+            'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'GameID' => 14577,
             'GameTitle' => 'Grandia',
             'GameIcon' => '/Images/000001.png',
@@ -62,6 +64,7 @@ function expectedActiveClaims(): array
         [
             'id' => 13352,
             'user' => 'NamcoPlayer9871',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'gameId' => 2742,
             'gameTitle' => 'Cosmo Gang: The Video',
             'gameIcon' => '/Images/000001.png',
@@ -80,6 +83,7 @@ function expectedActiveClaims(): array
         ], [
             'id' => 13351,
             'user' => 'Cheatsalot123',
+            'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
             'gameId' => 14577,
             'gameTitle' => 'Grandia',
             'gameIcon' => '/Images/000001.png',

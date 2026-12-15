@@ -15,6 +15,7 @@ function fakeProfile(): array
 {
     return [
         'User' => 'RAdmin',
+        'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
         'UserPic' => '/UserPic/RAdmin.png',
         'MemberSince' => '2018-01-07 19:51:53',
         'RichPresenceMsg' => null,
@@ -36,6 +37,7 @@ function expectedProfile(): array
 {
     return [
         'user' => 'RAdmin',
+        'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
         'userPic' => '/UserPic/RAdmin.png',
         'memberSince' => '2018-01-07 19:51:53',
         'richPresenceMsg' => null,

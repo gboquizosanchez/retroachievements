@@ -23,6 +23,7 @@ function fakeAchievementOfTheWeek(): array
         'TrueRatio' => 1,
         'Type' => null,
         'Author' => 'MGNS8M',
+        'AuthorULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
         'BadgeName' => '340592',
         'DateCreated' => '2023-04-11 18:11:30',
         'DateModified' => '2023-04-11 18:11:30',
@@ -42,6 +43,7 @@ function fakeAchievementOfTheWeek(): array
         'Unlocks' => [
             [
                 'User' => 'OverlordNader',
+                'ULID' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'RAPoints' => 14166,
                 'RASoftcorePoints' => 0,
                 'DateAwarded' => '2024-06-13T22:21:46.000000Z',
@@ -62,6 +64,7 @@ function expectedAchievementOfTheWeek(): array
         'points' => 1,
         'trueRatio' => 1,
         'author' => 'MGNS8M',
+        'authorUlid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
         'type' => null,
         'badgeName' => '340592',
         'dateCreated' => '2023-04-11 18:11:30',
@@ -82,6 +85,7 @@ function expectedAchievementOfTheWeek(): array
         'unlocks' => [
             [
                 'user' => 'OverlordNader',
+                'ulid' => '00003EMFWR7XB8SDPEHB3K56ZQ',
                 'raPoints' => 14166,
                 'raSoftcorePoints' => 0,
                 'dateAwarded' => '2024-06-13T22:21:46.000000Z',
