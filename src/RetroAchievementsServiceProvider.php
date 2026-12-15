@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RetroAchievements;
 
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\ServiceProvider;
 use RetroAchievements\Data\AuthData;
 use RetroAchievements\Models\RetroAchievements;
@@ -31,12 +32,11 @@ final class RetroAchievementsServiceProvider extends ServiceProvider
         $this->app->bind(
             'retro-achievements',
             static function () {
-                /** @var array<string, string> $config */
-                $config = config('retro-achievements.credentials');
-
+                // mergeConfigFrom() is shallow: an app that overrides `credentials`
+                // with a single key loses the other one, so each key has a default.
                 $authorization = new AuthData(
-                    (string) $config['username'],
-                    (string) $config['web_api_key'],
+                    Config::string('retro-achievements.credentials.username', ''),
+                    Config::string('retro-achievements.credentials.web_api_key', ''),
                 );
 
                 return new RetroAchievements($authorization);

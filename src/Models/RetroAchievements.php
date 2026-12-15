@@ -136,7 +136,7 @@ final class RetroAchievements
         string $dto,
         ?string $mapKey = null,
     ): array | Data {
-        if (config('retro-achievements.mapping.raw_properties')) {
+        if (Config::boolean('retro-achievements.mapping.raw_properties', false)) {
             return $data;
         }
 
@@ -144,7 +144,7 @@ final class RetroAchievements
             $mapKey => $data,
         ]);
 
-        if (config('retro-achievements.mapping.dto')) {
+        if (Config::boolean('retro-achievements.mapping.dto', true)) {
             return $dtoInstance;
         }
 
